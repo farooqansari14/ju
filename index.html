@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>for you ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0b0f;
+  --bg2: #131118;
+  --bg3: #1c1826;
+  --gold: #d4a96a;
+  --gold2: #f0c98a;
+  --text: #e8e2d9;
+  --muted: #6b6475;
+  --soft: #252132;
+  --line: rgba(212,169,106,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+#stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.04; } to { opacity: 0.75; } }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 26px;
+  position: relative; overflow: hidden;
+}
+.hero-glow { position: absolute; top: -80px; right: -60px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(212,169,106,0.13) 0%, transparent 65%); pointer-events: none; }
+.hero-glow2 { position: absolute; bottom: -60px; left: -40px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(130,100,180,0.09) 0%, transparent 65%); pointer-events: none; }
+
+.hero-eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; opacity: 0; animation: up 0.8s 0.3s forwards; position: relative; z-index: 1; }
+.hero-h1 { font-family: 'Instrument Serif', serif; font-size: clamp(58px, 17vw, 110px); font-weight: 400; line-height: 0.92; margin-bottom: 26px; opacity: 0; animation: up 1s 0.5s forwards; position: relative; z-index: 1; }
+.hero-h1 .ital { font-style: italic; color: var(--gold); display: block; }
+.hero-desc { font-size: 15px; line-height: 1.85; color: var(--muted); max-width: 300px; margin-bottom: 44px; opacity: 0; animation: up 1s 0.8s forwards; position: relative; z-index: 1; }
+.scroll-cue { display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); opacity: 0; animation: up 1s 1.2s forwards; position: relative; z-index: 1; }
+.scroll-line { width: 44px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; animation: grow 1s 1.8s forwards; }
+@keyframes grow { to { transform: scaleX(1); } }
+.hero-num { position: absolute; right: 14px; bottom: 20px; z-index: 1; font-family: 'Instrument Serif', serif; font-size: clamp(120px, 35vw, 180px); font-weight: 400; color: rgba(212,169,106,0.05); line-height: 1; user-select: none; opacity: 0; animation: fadein 2s 1s forwards; }
+
+@keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { to { opacity: 1; } }
+
+/* SECTIONS */
+.s { padding: 80px 26px; max-width: 540px; margin: 0 auto; position: relative; }
+.s-num { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+.s-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 8vw, 54px); font-weight: 400; line-height: 1.1; margin-bottom: 20px; }
+.s-title .i { font-style: italic; color: var(--gold2); }
+.s-body { font-size: 15.5px; line-height: 1.9; color: var(--muted); }
+
+.rule { max-width: 540px; margin: 0 auto; padding: 0 26px; display: flex; align-items: center; gap: 14px; }
+.rule::before, .rule::after { content: ''; flex: 1; height: 0.5px; background: var(--line); }
+.rule span { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.5; }
+
+/* CARDS */
+.card { background: var(--bg2); border: 0.5px solid var(--line); border-radius: 18px; padding: 26px 22px; margin-top: 28px; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, rgba(212,169,106,0.07), transparent 70%); pointer-events: none; }
+
+/* CALL BUBBLES */
+.call-wrap { margin-top: 28px; }
+.call-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 12px 16px; background: var(--bg3); border-radius: 14px; border: 0.5px solid var(--line); }
+.call-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cd964; animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+.call-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.call-time { font-size: 11px; color: var(--gold); margin-left: auto; }
+
+.bubbles { display: flex; flex-direction: column; gap: 10px; }
+.bub { padding: 13px 17px; border-radius: 18px 18px 18px 4px; font-size: 14px; line-height: 1.65; max-width: 90%; background: var(--soft); color: var(--text); opacity: 0; animation: bubpop 0.35s forwards ease-out; }
+.bub.r { border-radius: 18px 18px 4px 18px; margin-left: auto; background: var(--bg3); color: var(--muted); font-size: 13px; }
+.bub:nth-child(1){animation-delay:0.1s}.bub:nth-child(2){animation-delay:0.55s}.bub:nth-child(3){animation-delay:1.0s}.bub:nth-child(4){animation-delay:1.45s}.bub:nth-child(5){animation-delay:1.9s}.bub:nth-child(6){animation-delay:2.35s}.bub:nth-child(7){animation-delay:2.8s}
+@keyframes bubpop { from{opacity:0;transform:scale(0.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)} }
+
+/* HER PHRASES */
+.phrases { display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
+.phrase-item { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 0.5px solid var(--line); }
+.phrase-item:last-child { border-bottom: none; }
+.phrase-text { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(18px, 5vw, 24px); color: var(--gold2); flex: 1; }
+.phrase-note { font-size: 12px; color: var(--muted); text-align: right; max-width: 130px; line-height: 1.5; flex-shrink: 0; }
+
+/* TAGS */
+.tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.tag { border: 0.5px solid var(--line); border-radius: 40px; padding: 7px 15px; font-size: 12.5px; color: var(--muted); transition: border-color 0.3s, color 0.3s; }
+.tag:hover { border-color: var(--gold); color: var(--gold); }
+
+/* MEET */
+.meet { min-height: 85svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 26px; background: var(--bg2); position: relative; overflow: hidden; }
+.meet::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(212,169,106,0.07), transparent); }
+.meet-orbit { font-size: 48px; margin-bottom: 26px; position: relative; z-index: 1; animation: orbit 4s ease-in-out infinite alternate; }
+@keyframes orbit { from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)} }
+.meet-title { font-family: 'Instrument Serif', serif; font-size: clamp(36px, 9.5vw, 66px); font-style: italic; font-weight: 400; line-height: 1.1; color: var(--gold2); margin-bottom: 20px; position: relative; z-index: 1; }
+.meet-body { font-size: 15px; line-height: 1.9; color: var(--muted); max-width: 290px; margin: 0 auto 34px; position: relative; z-index: 1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 0.5px solid var(--line); border-radius: 40px; padding: 10px 22px; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); position: relative; z-index: 1; }
+
+/* FOOTER */
+.footer { padding: 80px 26px 64px; max-width: 540px; margin: 0 auto; text-align: center; }
+.footer-q { font-family: 'Instrument Serif', serif; font-size: clamp(20px, 5.5vw, 32px); font-style: italic; line-height: 1.6; color: var(--text); margin-bottom: 20px; }
+.footer-by { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.hb { font-size: 22px; margin-top: 44px; display: inline-block; animation: hbeat 1.5s ease-in-out infinite; }
+@keyframes hbeat { 0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.12)} }
+
+/* REVEAL */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.rv.on { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <p class="hero-eyebrow">this is just for you</p>
+  <h1 class="hero-h1">
+    hey<br>
+    <span class="ital">Ju.</span>
+  </h1>
+  <p class="hero-desc">
+    There are a few things you should know. Scroll.
+  </p>
+  <div class="scroll-cue">keep going <div class="scroll-line"></div></div>
+  <div class="hero-num">6</div>
+</section>
+
+<!-- EYES -->
+<section class="s rv">
+  <span class="s-num">01</span>
+  <h2 class="s-title">Those eyes are <span class="i">something else.</span></h2>
+  <p class="s-body">
+    Beautiful, warm, the kind that are just genuinely unfair to everyone else. That's it. That's the whole point of this section.
+  </p>
+  <div class="card rv">
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.85">
+      No further elaboration needed. The eyes speak for themselves.<br>
+      <span style="color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase">case closed.</span>
+    </p>
+  </div>
+</section>
+
+<div class="rule rv"><span></span></div>
+
+<!-- YAPPING ON CALL -->
+<section class="s rv">
+  <span class="s-num">02</span>
+  <h2 class="s-title">The calls though. <span class="i">Undefeated.</span></h2>
+  <p class="s-body">Six years of calls where one topic becomes fourteen without warning. The way a conversation about nothing turns into everything. It is genuinely the best thing. Please never stop.</p>
+
+  <div class="call-wrap rv">
+    <div class="call-header">
+      <div class="call-dot"></div>
+      <span class="call-label">on call</span>
+      <span class="call-time">2:47:03</span>
+    </div>
+    <div class="bubbles">
+      <div class="bub">okay wait before you go i just remembered something</div>
+      <div class="bub r">the call was supposed to end an hour ago</div>
+      <div class="bub">yeah but this is actually important</div>
+      <div class="bub">it's about something that happened on tuesday</div>
+      <div class="bub r">...go on</div>
+      <div class="bub">actually wait let me give you the background first</div>
+      <div class="bub r">we're never hanging up are we</div>
+    </div>
+  </div>
+
+  <div class="tag-row rv">
+    <div class="tag">never boring</div>
+    <div class="tag">5 stars always</div>
+    <div class="tag">zero skip rate</div>
+    <div class="tag">every tangent is worth it</div>
+  </div>
+</section>
+
+<div class="rule rv"><span></span></div>
+
+<!-- HER PHRASES -->
+<section class="s rv">
+  <span class="s-num">03</span>
+  <h2 class="s-title">A <span class="i">very official</span> archive.</h2>
+  <p class="s-body">Six years of things you've said. Collected. Preserved. For history.</p>
+
+  <div class="phrases rv">
+    <div class="phrase-item">
+      <span class="phrase-text">kutta</span>
+      <span class="phrase-note">term of endearment apparently</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-text">yani</span>
+      <span class="phrase-note">used approximately 47 times per call</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-text">ye to personal hogaya</span>
+      <span class="phrase-note">every single time</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-text">itna jaldi kon sota hai</span>
+      <span class="phrase-note">the audacity</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-text">my love is shein</span>
+      <span class="phrase-note">a beautiful confession</span>
+    </div>
+  </div>
+</section>
+
+<div class="rule rv"><span></span></div>
+
+<!-- HAPPY -->
+<section class="s rv">
+  <span class="s-num">04</span>
+  <h2 class="s-title">You deserve to be <span class="i">so happy.</span></h2>
+  <p class="s-body">
+    Not the "haha yeah I'm fine" kind. The real kind. The embarrassingly loud laugh, the good days that just hit different, the little wins on a random Wednesday. All of it. You deserve every bit of it.
+  </p>
+</section>
+
+<div class="rule rv"><span></span></div>
+
+<!-- ALWAYS CARE -->
+<section class="s rv">
+  <span class="s-num">05</span>
+  <h2 class="s-title">I'll always <span class="i">care about you.</span></h2>
+  <p class="s-body">
+    Six years. Not once has that changed. You've got someone in your corner who genuinely means it, no conditions, no expiry date. That's just how it is.
+  </p>
+</section>
+
+<!-- MEET -->
+<section class="meet">
+  <div class="meet-orbit">✈️</div>
+  <h2 class="meet-title">we'll meet one day.</h2>
+  <p class="meet-body">
+    Six years of a screen between us. The real thing is coming and honestly it's going to be the best, most chaotic, most wonderful day. Manifesting it aggressively.
+  </p>
+  <div class="pill">✦ &nbsp; 6 years &nbsp; ✦ &nbsp; and counting</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-q rv">
+    "You are one of the nicest people I know.<br>
+    And yes I made you a whole website.<br>
+    Anyway. Hi."
+  </p>
+  <p class="footer-by rv">from someone who means every word</p>
+  <div class="hb">♡</div>
+</footer>
+
+<script>
+const sc=document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(2+Math.random()*4).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s`;
+  sc.appendChild(s);
+}
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
